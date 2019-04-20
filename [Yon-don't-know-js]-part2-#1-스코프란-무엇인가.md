@@ -54,13 +54,13 @@ AST를 컴퓨터에서 실행 코드로 바꾸는 과정.
 엔진이 변수 a가 선언된 적이 있는지 스코프에서 검색을 할때 변수가 대입 연산자의 왼쪽에 있을때 LHS(Left-Hand Side) 검색을 수행하고 오른쪽에 있을 때는 RHS(Right-Hand Side) 검색을 수행 한다.
 
 ```javascript
- // a에 대한 참조는 RHS 참조. 구문에서 아무것도 대입하지 않고 a의 값을 가져와 console.log()에 넘겨 준다.
- console.log(a);
+// a에 대한 참조는 RHS 참조. 구문에서 아무것도 대입하지 않고 a의 값을 가져와 console.log()에 넘겨 준다.
+console.log(a);
 ```
 
 ```javascript
- // a에 대한 참조는 LHS 참조. 현재 a값을 신결 쓸 필요 없이 '= 2' 대입 연산을 수행할 대상 변수를 찾는다.
- a = 2;
+// a에 대한 참조는 LHS 참조. 현재 a값을 신결 쓸 필요 없이 '= 2' 대입 연산을 수행할 대상 변수를 찾는다.
+a = 2;
 ```
 
 LHS와 RHS가 대입연산자의 왼쪽/오른쪽 지칭하기 보단 대입할대상(LHS)과 대입할 값(RHS)라고 생각하는 것이 낫다.
@@ -68,10 +68,11 @@ LHS와 RHS가 대입연산자의 왼쪽/오른쪽 지칭하기 보단 대입할�
 
 ```javascript
  // LHS와 RHS 참조를 수행하는 프로그램.
- function foo(a){
-   console.log(a); // 2
- }
- foo(2);
+
+function foo(a){ // 인수로 값 2를 함수 foo()에 넘겨줄때 값 2를 인자 a에 대입하는 연산이 일어남.
+  console.log(a); // 2
+}
+foo(2);
 ```
 
 

@@ -70,7 +70,7 @@ LHS와 RHS가 대입연산자의 왼쪽/오른쪽 지칭하기 보단 대입할�
 ```javascript
  // LHS와 RHS 참조를 수행하는 프로그램.
 
-function foo(a){ // LHS참조. 인수로 값 2를 함수 foo()에 넘겨줄때 값 2를 인자 a에 대입(암시적 인자대입)하는 연산이 일어남. a = 2
+function foo(a){ // LHS참조. 인수로 값 2를 함수 foo()에 넘겨줄때 값 2를 인자 a에 대입하는 연산이 일어남. (암시적 인자대입 a = 2)
   console.log(a); // 2. RHS참조. console객체를 RHS검색하여 log에 메서드가 있는지 확인한다.
 }
 foo(2); // RHS참조. foo의 값을 찾아 가져와라.

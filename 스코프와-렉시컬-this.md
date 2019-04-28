@@ -1,12 +1,12 @@
 ### B.1 동적 스코프
 ```javascript
 function foo(){
-  console.log(a); // 동적 스코프를 사용했다면 2가 아니라 3
+  console.log(a); // 동적 스코프라면.. 2가 아니라 3
 }
 
 function bar(){
   var a = 3;
-  foo();
+  foo(); // 동적 스코프라면.. foo()는 bar()안에서 호출되었으므로 엔진은 bar()의 스코프에서 변수를 찾음  
 }
 
 var a = 2;

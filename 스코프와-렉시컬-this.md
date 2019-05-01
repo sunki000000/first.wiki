@@ -58,3 +58,6 @@ http://google.github.io/traceur-compiler/demo/repl.html
 }
 console.log(a); // ReferenceError
 ```
+
+#### B.2.2 암시적 블록 vs 명시적 블록
+

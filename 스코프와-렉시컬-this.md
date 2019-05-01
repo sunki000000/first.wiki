@@ -47,7 +47,7 @@ ES6 환경으로 넘어갈 때 권하는 방식은 ES6 이전 환경에서 ES6�
 구글은 트레이서라는 프로젝트를 진행하고 있다. ES6특성을 변형 컴파일해서 ES6 이전 환경에서 이용하게 하는 것이다.<br>
 http://google.github.io/traceur-compiler/demo/repl.html
 ```javascript
-// 앞의 못생긴 코드를 트레이서에서 생성
+// 앞의 못생긴 코드를 트레이서에서 생성한다면..
 {
   try {
     throw undefined;

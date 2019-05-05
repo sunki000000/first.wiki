@@ -87,9 +87,43 @@ console.log(a) // ReferenceError
 **블록 스코핑을 원한다면 도구를 이용하고 아니라면 계속 `var`를 사용해서 코딩하면 된다!**
 
 ### B.3 렉시컬 this
+ES6는 '화살표 함수'라는 특별한 함수 선언문 문법을 추가했다.
 ```javascript
-var foo = a => {
+var foo = a => {  // function키위드를 => 로 줄임.
   console.log(a);
 };
-foo(2)  //2
+foo(2) //2
+```
+화살표 함수는 키보드 몇번 덜 치는 것보다 중요한 요소가 있다.
+
+```javascript
+var obj = {
+  id: "awesome",
+  cool: function coolFn(){
+    console.log(this.id);
+  }
+  
+};
+
+var id = "not awesome"
+obj.cool(); // awesome
+setTimeout(obj.cool, 100) // not awesome
+```
+위 코드의 문제점은 cool()함수에 묶인 this가 사라진다. 이 문제를 해결할 방법은 `var = self = this;` 다.
+```javascript
+var obj = {
+  count: 0,
+  cool: function coolFn(){
+    var self = this;
+    
+    if(self.count < 1){
+      setTimeout(function timer(){
+        self.count++;
+        console.log("awesome?");
+      }, 100);
+    }
+  }
+};
+
+obj.cool(); // awesome?
 ```

@@ -150,3 +150,21 @@ obj.cool() // awesome?
 
 화살표 함수는 this 바인딩과 연계될 때는 일반 함수처럼 작동 하지 않는다. 화살표 함수는 모든 this 바인딩에 대한 일반 규칙을 폐기하고, 대신 자신 가까이의 둘러싼 렉시컬 스코프에서 this 값을 받아온다. 그래서 앞의 코드에서 화살표 함수는 this 바인딩이 해제되는 일 없이 cool() 함수의 this 바인딩을 승계한다. <br>
 저자의 생각엔 화살표 함수는 코드를 짧게 쓰는 용도도 있지만 'this 바인딩' 규칙과 '렉스컬 스코프' 규칙을 착각하고 혼합해 쓰는 개발자들의 흔한 실수를 성문화하여 언어의 문법으로 받아들인 것 뿐이다.
+
+```javascript
+var obj = {
+  count: 0,
+  cool: function coolFn(){
+    if(this.count < 1){
+      setTimeout( function timer(){
+        this.count++; // 'this' is safe
+        // because of 'bind(...)'
+        console.log("more awesome");
+      }.bind(this), 100); // look, 'bind()'!
+    }
+  }
+};
+
+obj.cool(); // moer awesome
+```
+화살표 함수의 새로운 동작인 렉시컬 this를 선호하든, 이미 증명된 bind()함수를 선호하든 화살표 함수가 단순히 'function'의 줄임말은 아니다. 키워드 function과 화살표 함수의 작용방식의 차이점을 배우고 이해해야 필요할 때 사용할 수 있다.

@@ -118,3 +118,17 @@ var a = "엥, 전역이네!"; // 'a' 전역 객체의 프로퍼티
 
 doFoo(obj.foo); // "엥, 전역이네!"
 ```
+```javascript
+function foo(){
+  console.log(this.a);
+}
+
+var obj = {
+  a: 2,
+  foo: foo
+};
+
+var a = "엥, 전역이네!"; // 'a' 전역 객체의 프로퍼티
+
+setTimeout(obj.foo, 100); // "엥, 전역이네!"
+```

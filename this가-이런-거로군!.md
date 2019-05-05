@@ -80,3 +80,21 @@ var obj1 = {
 
 obj1.obj2.foo(); //42
 ```
+#### 암시적 소실
+암시적으로 바인딩 된 함수에서 바인딩이 소실되는 경우가 있는 this 바인딩이 뜻밖에 헷갈리기 쉬운 경우다.
+```javascript
+function foo(){
+  console.log(this.a);
+}
+
+var obj = {
+  a: 2,
+  foo: foo
+};
+
+var bar = obj.foo; // bar는 obj의 foo를 참조하는 변수처럼 보이지만 실은 foo를 직접 가리키는 또 다른 레퍼런스다.
+
+var a = "엥, 전역이네!"; // 'a' 전역 객체의 프로퍼티
+
+bar(); // "엥, 전역이네!" 호출부에서 평범한게 bar()를 호출하므로 기본 바인딩이 적용된다.
+```

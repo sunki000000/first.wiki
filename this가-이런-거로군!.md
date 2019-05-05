@@ -98,3 +98,23 @@ var a = "엥, 전역이네!"; // 'a' 전역 객체의 프로퍼티
 
 bar(); // "엥, 전역이네!" 호출부에서 평범한게 bar()를 호출하므로 기본 바인딩이 적용된다.
 ```
+```javascript
+function foo(){
+  console.log(this.a);
+}
+
+function doFoo(fn){
+  // 'fn'은 'foo'의 또 다른 레퍼런스일 뿐이다.
+  
+  fn(); // 호출부!
+}
+
+var obj = {
+  a: 2,
+  foo: foo
+};
+
+var a = "엥, 전역이네!"; // 'a' 전역 객체의 프로퍼티
+
+doFoo(obj.foo); // "엥, 전역이네!"
+```

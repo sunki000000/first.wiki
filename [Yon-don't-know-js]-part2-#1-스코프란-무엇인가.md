@@ -119,5 +119,20 @@ RHS검색이 중첩 스코프 안 어디에서도 변수를 찾지 못하면 엔
 반면에 LHS 검색을 수행하여 변수를 찾지못하면 글로벌 스코프는 엔진이 검색하는 이름을 가진 새로운 변수를 생성해서(없었지만 하나 만들어줌) 엔진에게 넘겨준다.(Strict mode가 아니라면)<br><br>
 RHS검색 결과 변수를 찾았지만 불가능 일을 할 경우 엔진은 `TypeError`를 발생 시킨다.<br>
 `ReferenceError`는 스코프에서 대상을 찾았는지와 관계있지만, `TypeError`는 스코프 검색은 성공했으나 결과값을 가지고 적합하지 않거나 불가능한 시도를 한경우를 의미한다.
+```javascript
+var obj = {
+  count: 0,
+  cool: function coolFn(){
+    if(this.count < 1){
+      setTimeout( function timer(){
+        this.count++; // 'this' is safe
+        // because of 'bind(...)'
+        console.log("more awesome");
+      }.bind(this), 100); // look, 'bind()'!
+    }
+  }
+};
 
-
+obj.cool(); // moer awesome
+```
+화살표 함수의 새로운 동작인 렉시컬 this를 선호하든, 이미 증명된 bind()함수를 선호하든 화살표 함수가 단순히 'function'의 줄임말은 아니다. 키워드 function과 화살표 함수의 작용방식의 차이점을 배우고 이해해야 필요할 때 사용할 수 있다.

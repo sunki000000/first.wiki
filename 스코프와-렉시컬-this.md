@@ -112,7 +112,7 @@ var id = "not awesome"
 obj.cool(); // awesome
 setTimeout(obj.cool, 100) // not awesome
 ```
-위 코드의 문제점은 cool()함수에 묶인 this가 사라진다. 이 문제를 해결할 방법은 `var = self = this;` 다.
+위 코드의 문제점은 cool()함수에 묶인 this가 사라진다. 이 문제를 해결할 방법은 `var self = this;` 다.
 ```javascript
 var obj = {
   count: 0,

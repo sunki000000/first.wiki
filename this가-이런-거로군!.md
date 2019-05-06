@@ -139,3 +139,71 @@ setTimeout(obj.foo, 100); // "엥, 전역이네!"
 이처럼 콜백 과정에서 this 바인딩의 행방이 묘연해지는 경우가 많다.
 
 #### 2.2.3 명시적 바인딩
+call()과 apply() 메서드는 this를 지정한 객체로 직접 바인딩 하므로 명시적 바인딩 이라 한다. 두 메서드는 this에 바인딩 할 객체를 인자로 받아 함수 호출 시 이 객체를 this로 세팅한다.
+```javascript
+function foo(){
+  console.log(this.a);
+}
+
+var obj = {
+  a: 2
+};
+
+foo.call(obj); //2.
+```
+
+#### 하드 바인딩
+```javascript
+function foo(){
+  console.log(this.a);
+}
+
+var obj = {
+  a: 2
+};
+
+var bar = function(){
+  foo.call(obj);  // bar()내부에서 foo를 호출하면 obj this에 강제로 바인딩 하도록 하드 코딩.
+};
+
+bar(); //2
+setTimeout(bar, 100); //2
+
+// 하드 바인딩 된 'bar'에서 재정의된 'this'는 의미 없다
+bar.call(window); //2
+```
+위와 같은 바인딩은 명시적이고 강력해서 하드 바인딩 이라고 한다.<br>
+하드 바인딩은 매우 자주 쓰는 패턴이어서 ES5 내장 유틸리티 Function.prototype.bind 역시 다음과 같이 구현 되어있다.
+```javascript
+function foo(something){
+  console.log(this.a, something);
+  return this.a + something;
+}
+
+var obj = {
+  a: 2
+};
+
+var bar = foo.bind(obj); // bind()는 주어진 this 콘텍스트로 원본 함수를 호출하도록 하드 코딩된 새 함수를 반환한다.
+
+var b = bar(3); // 2 3
+console.log(b); // 5
+```
+
+#### API 호출 콘텍스트
+많은 라이브러리 함수와 자바스크립트 및 호스트 환경에 내장된 여러 함수는 대게 '콘텍스트'라 불리는 선택적 인자를 제공한다. bind()를 써서 콜백 함수의 this를 지정할 수 없는 경우를 대비한 일종의 예비책이다.<br>
+다음과 같은 함수는 내부적으로 call()이나 apply()로 명시적 바인딩을 대신해준다.
+```javascript
+function foo(el){
+  console.log(el, this.id);
+}
+
+var obj = {
+  id: "멋진 남자"
+};
+
+// 'foo()' 호출 시 'obj'를 'this'로 사용한다.
+[1, 2, 3].forEach(foo, obj); // 1 멋진 남자 2 멋진 남자 3 멋진 남자
+```
+
+***

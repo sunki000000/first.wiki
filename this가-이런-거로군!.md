@@ -292,3 +292,35 @@ console.log(obj1.a); // 2
 console.log(baz.a); // 3
 ```
 명시적 바인딩 한 형태인 하드 코딩이 new 바인딩 보다 우선순위가 높고 new로 오버라이드할 수 없다는 사실을 알 수 있다.
+
+#### 2.3.1 this 확정 규칙
+함수 호출부에서 this가 결정되는 규칙을 우선순위 따라 정리해 보자.
+```javascript
+// 1. new로 함수를(new 바인딩) 호출 했는가? 맞으면 생성된 객체가 this
+var bar = new foo(); 
+
+// 2. call과 apply로 함수를 호출(명시적 바인딩), bind 하드 바인딩 내보에 숨경진 형태로 호출됐는가? 맞으면 명시적으로 지정된 객체가 this
+var bar = foo.call(obj2);
+
+// 3. 함수를 콘텍스트(암시적 바인딩), 즉 객체를 소유나 포함하는 형태로 호출 했는가? 맞으면 이 콘텍스트 객체가 this
+var bar = obj.foo();
+
+// 4. 그외 this는 기본값으로 세팅된다. 
+var bar = foo();
+```
+
+***
+### 2.4 바인딩 예외
+특정 바인딩을 의도햿는데 실제로는 기본 바인딩 규칙이 적용되는 예외 사례를 알아보자.
+
+#### 2.4.1 this 무시
+call, apply, bind 메서드에 첫 번재 인자로 null 또는 undefined를 넘기면 this 바인딩이 무시되고 기본 바인딩이 규칙이 적용된다.
+```javascript
+function foo(){
+  console.log(this.a);
+}
+
+var a = 2;
+
+foo.call(null); // 2
+```

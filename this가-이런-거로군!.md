@@ -205,8 +205,6 @@ var obj = {
 // 'foo()' 호출 시 'obj'를 'this'로 사용한다.
 [1, 2, 3].forEach(foo, obj); // 1 멋진 남자 2 멋진 남자 3 멋진 남자
 ```
-
-***
 #### 2.2.4 new 바인딩
 바인딩 규칙을 설명하려면 자바스크립트의 함수와 객체에 대한 오해 하나를 바로잡아야 한다.<br>
 자바스크립트에서 new는 의미상 클래스 지향적인 기능과 아무 상관이 없다. new를 사용하여 호출할 때 자동으로 붙들려 실행되는 평범한 함수다.
@@ -227,3 +225,28 @@ var bar = new foo(2);
 console.log(bar.a); // 2
 ```
 앞에 new를 붙여 foo()를 호출했고 새로 생성된 객체는 foo 호출시 this에 바인딩 된다. 결국 new는 함수 호출 시 this를 새 객체와 바인딩 하는 방법이면 이것이 'new 바인딩'이다.
+
+***
+### 2.3 모든 건 순서가 있는 법
+함수를 호출 할때 4가지 this 바인드 규칙이 중복으로 해당할 땐 우선순위가 정해져 있다.
+```javascript
+function foo(){
+  console.log(this.a);
+}
+
+var obj1 = {
+  a: 2,
+  foo: foo
+};
+
+var obj2 = {
+  a: 3,
+  foo: foo
+};
+
+obj1.foo(); // 2
+obj2.foo(); // 3
+
+obj1.foo.call( obj2 ); // 3
+obj2.foo.call( obj1 ); // 2
+```

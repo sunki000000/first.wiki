@@ -311,7 +311,7 @@ var bar = foo();
 
 ***
 ### 2.4 바인딩 예외
-특정 바인딩을 의도햿는데 실제로는 기본 바인딩 규칙이 적용되는 예외 사례를 알아보자.
+특정 바인딩을 의도했는데 실제로는 기본 바인딩 규칙이 적용되는 예외 사례를 알아보자.
 
 #### 2.4.1 this 무시
 call, apply, bind 메서드에 첫 번재 인자로 null 또는 undefined를 넘기면 this 바인딩이 무시되고 기본 바인딩이 규칙이 적용된다.
@@ -323,4 +323,34 @@ function foo(){
 var a = 2;
 
 foo.call(null); // 2
+```
+apply와 bind는 반드시 첫번째 인자로 this 바인딩을 지정해야 한다. 하지만 this가 로직상 아무래도 좋다면 일종의 자리끼움 값으로 null 정도의 값을 전달하는 편이 합리적이다.
+```javascript
+function foo(a, b){
+  console.log("a:" + a + ", b:" + b);
+}
+
+// 인자들을 배열 형태로 죽 펼친다.
+foo.apply(null, [2, 3]); // a:2, b:3
+
+// 'bind()'로 커링한다.
+var bar = foo.bind(null, 2);
+bar(3); // a:2, b:3
+```
+#### 더 안전한 this
+null을 애용하는건 약간의 리스크(참조를 잘못하거나 예기치 못한 상황)가 있어 저자는 빈 객체를 쓴다.
+```javascript
+function foo(a, b){
+  console.log("a:" + a + ", b:" + b);
+}
+
+// DMZ 객체 생성
+var ø = Object.create(null); // Object.create(null)는 {}와 비슷하나 Object.prototype으로 위임하지 않아 {}보다 더 텅빈 객체이다
+
+// 인자들을 배열 형태로 죽 펼친다.
+foo.apply(ø, [2, 3]); // a:2, b:3
+
+// 'bind()'로 커링한다.
+var bar = foo.bind(ø, 2);
+bar(3); // a:2, b:3
 ```

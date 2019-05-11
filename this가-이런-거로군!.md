@@ -248,5 +248,6 @@ obj1.foo(); // 2
 obj2.foo(); // 3
 
 obj1.foo.call( obj2 ); // 3
-obj2.foo.call( obj1 ); // 2
+obj2.foo.call( obj1 ); // 2 
 ```
+결과를 보면 명시전 바인딩이 암시적 바인딩보다 우선순위가 높다.

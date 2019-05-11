@@ -226,3 +226,4 @@ function foo(a){
 var bar = new foo(2);
 console.log(bar.a); // 2
 ```
+앞에 new를 붙여 foo()를 호출했고 새로 생성된 객체는 foo 호출시 this에 바인딩 된다. 결국 new는 함수 호출 시 this를 새 객체와 바인딩 하는 방법이면 이것이 'new 바인딩'이다.

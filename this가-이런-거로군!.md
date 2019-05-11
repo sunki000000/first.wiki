@@ -230,6 +230,7 @@ console.log(bar.a); // 2
 ### 2.3 모든 건 순서가 있는 법
 함수를 호출 할때 4가지 this 바인드 규칙이 중복으로 해당할 땐 우선순위가 정해져 있다.
 ```javascript
+// 암시적, 명시적 바인딩 우선순위 테스트
 function foo(){
   console.log(this.a);
 }
@@ -247,7 +248,47 @@ var obj2 = {
 obj1.foo(); // 2
 obj2.foo(); // 3
 
-obj1.foo.call( obj2 ); // 3
+obj1.foo.call( obj2 ); // 3 결과를 보면 명시적 바인딩이 암시적 바인딩보다 우선순위가 높다.
 obj2.foo.call( obj1 ); // 2 
 ```
-결과를 보면 명시전 바인딩이 암시적 바인딩보다 우선순위가 높다.
+
+```javascript
+// 암시적, new바인딩 우선순위 테스트
+function foo(something){
+  this.a = something;
+}
+
+var obj1 = {
+  foo: foo
+}
+
+var obj2 = {};
+
+obj1.foo( 2 ); 
+console.log( obj1.a ) // 2
+
+obj1.foo.call( obj2, 3 ); 
+console.log( obj2.a ) // 3
+
+var bar = new obj1.foo( 4 );
+
+console.log( obj1.a ); // 2
+console.log( bar.a ); // 4. new 바인딩이 암시적 바인딩보다 우선순위가 높다.
+```
+```javascript
+// 하드 바인딩을 이용해 명시적 바인딩과 new 바인딩 우선순위 테스트
+function foo(something){
+  this.a = something;
+}
+
+var obj1 = {};
+
+var bar = foo.bind(obj1);
+bar(2);
+console.log(obj1.a); // 2
+
+var baz = new bar(3);
+console.log(obj1.a); // 2
+console.log(baz.a); // 3
+```
+명시적 바인딩 한 형태인 하드 코딩이 new 바인딩 보다 우선순위가 높고 new로 오버라이드할 수 없다는 사실을 알 수 있다.

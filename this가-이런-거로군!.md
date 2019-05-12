@@ -420,7 +420,7 @@ setTimeout(obj2.foo, 10);
 
 ***
 ### 2.5 어휘적 this
-화살표 함수는 지금까지 살펴본 4가지 규칙 대신 에두른 스코프(함수 또는 전역)를 보고 this를 알아서 바인딩 한다.
+화살표 함수(ES6)는 지금까지 살펴본 4가지 규칙 대신 에두른 스코프(함수 또는 전역)를 보고 this를 알아서 바인딩 한다.
 ```javascript
 function foo(){
   // 화살표 함수를 반환한다.
@@ -440,4 +440,39 @@ var obj2 = {
 var bar = foo.call(obj1);
 bar.call(obj2); // 2. 3이 아니다!
 ```
-foo() 내부에서 생성된 화살표 함수는 foo() 호출 당시 this를 무조건 어휘적으로 포착한다. 화살표 함수의 어휘적 바인딩은 절대로(심지어 new로도!) 오버라이드할 수 없다.
+foo() 내부에서 생성된 화살표 함수는 foo() 호출 당시 this를 무조건 어휘적으로 포착한다. 화살표 함수의 어휘적 바인딩은 절대로(심지어 new로도!) 오버라이드할 수 없다.<br>
+
+화살표 함수는 이벤트 처리기나 타이머등의 콜백에 가장 널리 쓰인다.
+```javascript
+function foo(){
+  setTimeout(() => {
+    // 여기서 'this'는 어휘적으로 'foo()'에서 상속된다.
+    console.log(this.a);
+  },100);
+}
+
+var obj = {
+  a: 2
+};
+
+foo.call(obj); // 2
+```
+화살표 함수는 this를 확실히 보장하는 수단으로 bind()를 대체하고 끌리지만, 렉시컬 스코프를 쓰겠다고 기존의 this 체계를 포기하는 형국인다.
+ES6 이전에도 화살표 함수의 기본 기능과 크게 다르지 않은, 많이 쓰이던 패턴이 있었다.
+```javascript
+function foo(){
+  var self = this; // 'this'를 어휘적으로 포착한다.
+  setTimeout(function(){
+    console.log(self.a);
+  },100);
+}
+
+var obj = {
+  a: 2
+};
+
+foo.call(obj); // 2
+```
+self = this나 화살표 함수 모두 bind() 대신 사용하는 좋은 해결책이지만 골치아픈 this에서 도망치려는 꼼수이다.
+
+### 2.6 정리하기

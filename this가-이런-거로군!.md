@@ -475,4 +475,5 @@ var obj = {
 foo.call(obj); // 2
 ```
 self = this나 화살표 함수 모두 bind() 대신 사용하는 좋은 해결책이지만 골치아픈 this에서 도망치려는 꼼수이다.
+필요하면 bind()까지 포함한 완전한 this 스타일의 코드를 구사하되 sefl=this나 화살표 함수 같은 '어휘적 this'꼼수는 삼가야 한다.
 

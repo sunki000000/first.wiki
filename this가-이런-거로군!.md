@@ -289,10 +289,10 @@ bar(2);
 console.log(obj1.a); // 2
 
 var baz = new bar(3);
-console.log(obj1.a); // 2
+console.log(obj1.a); // 2. 3으로 바뀌지 않음.
 console.log(baz.a); // 3
 ```
-명시적 바인딩 한 형태인 하드 코딩이 new 바인딩 보다 우선순위가 높고 new로 오버라이드할 수 없다는 사실을 알 수 있다.
+bar는 obj에 하드 바인딩 됐는데 new bar(3) 실행 후에도 obj1.a 값은 3으로 바뀌지 않고, 대신 obj1에 하드 바인딩 된 bar() 호출은 new로 오버라이드할 수 있다. 
 
 #### 2.3.1 this 확정 규칙
 함수 호출부에서 this가 결정되는 규칙을 우선순위 따라 정리해 보자.

@@ -371,7 +371,8 @@ o.foo();  // 3
 ```
 할당 표현식 p.foo = o.foo의 결과값은 원 함수 객체의 레퍼런스이므로 호출부는 예상과 달리 p.foo(), o.foo()가 아니고 foo()이다. 그래서 기본 바인딩 규칙이 적용된다.
 
-
+#### 2.4.3 소프트 바인딩
+암시적/명시적 바인딩 기법을 통해 임의로 this 바인딩을 하는 동시에 전역객체나 undefined가 아닌가 다른 기본 바인딩 값을 세팅할 수 있다면 바랄게 없을 것 같다. 그래서 소프트 바인딩 이라는 유틸리티를 고안했다.
 ```javascript
 if (!Function.prototype.softBind) {
     Function.prototype.softBind = function(obj) {
@@ -415,3 +416,4 @@ fooOBJ.call(obj3); // name: obj3  <- 여기 주목!!
 setTimeout(obj2.foo, 10);
 // name: obj  <- 소프트 바인딩 적용
 ```
+소프트 바인딩이 탑재된 foo() 함수는 this를 obj2나 obj3으로 수동 바인딩 할 수 있고 기본 바인딩 규칙이 적용되어야 할때 obj로 되돌린다.

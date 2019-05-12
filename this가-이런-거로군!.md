@@ -356,3 +356,62 @@ bar(3); // a:2, b:3
 ```
 
 #### 2.4.2 간접 레퍼런스
+유의할 점은 간접 레퍼런스가 생성되는 경우로, 함수를 호출하면 무조건 기본 바인딩 규칙이 적용된다. 할당문에서 빈번하게 발생한다.
+```javascript
+function foo(){
+  console.log(this.a);
+}
+
+var a = 2;
+var o = {a: 3, foo: foo};
+var p = {a: 4};
+
+o.foo();  // 3
+(p.foo = o.foo)(); // 2
+```
+할당 표현식 p.foo = o.foo의 결과값은 원 함수 객체의 레퍼런스이므로 호출부는 예상과 달리 p.foo(), o.foo()가 아니고 foo()이다. 그래서 기본 바인딩 규칙이 적용된다.
+
+
+```javascript
+if (!Function.prototype.softBind) {
+    Function.prototype.softBind = function(obj) {
+        var fn = this,
+        // 커링된 인자는 죄다 포착한다.
+
+            curried = [].slice.call( arguments, 1 ),
+            bound = function bound() {
+                return fn.apply(
+                    (!this ||
+                        (typeof window !== "undefined" &&
+                            this === window) ||
+                        (typeof global !== "undefined" &&
+                            this === global)
+                    ) ? obj : this,
+                    curried.concat.apply( curried, arguments )
+                );
+            };
+        bound.prototype = Object.create( fn.prototype );
+        return bound;
+    };
+}
+
+function foo(){
+  console.log("name: " + this.name);
+}
+
+var obj = {name: "obj"},
+    obj2 = {name: "obj2"},
+    obj3 = {name: "obj3"};
+
+var fooOBJ = foo.softBind(obj);
+
+fooOBJ(); // name: obj
+
+obj2.foo = foo.softBind(obj);
+obj2.foo(); // name: obj2  <- 여기 주목!!
+
+fooOBJ.call(obj3); // name: obj3  <- 여기 주목!!
+
+setTimeout(obj2.foo, 10);
+// name: obj  <- 소프트 바인딩 적용
+```

@@ -315,7 +315,7 @@ var bar = foo();
 특정 바인딩을 의도했는데 실제로는 기본 바인딩 규칙이 적용되는 예외 사례를 알아보자.
 
 #### 2.4.1 this 무시
-call, apply, bind 메서드에 첫 번재 인자로 null 또는 undefined를 넘기면 this 바인딩이 무시되고 기본 바인딩이 규칙이 적용된다.
+call, apply, bind 메서드에 첫 번째 인자로 null 또는 undefined를 넘기면 this 바인딩이 무시되고 기본 바인딩이 규칙이 적용된다.
 ```javascript
 function foo(){
   console.log(this.a);

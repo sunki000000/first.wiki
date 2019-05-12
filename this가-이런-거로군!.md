@@ -417,3 +417,27 @@ setTimeout(obj2.foo, 10);
 // name: obj  <- 소프트 바인딩 적용
 ```
 소프트 바인딩이 탑재된 foo() 함수는 this를 obj2나 obj3으로 수동 바인딩 할 수 있고 기본 바인딩 규칙이 적용되어야 할때 obj로 되돌린다.
+
+***
+### 2.5 어휘적 this
+화살표 함수는 지금까지 살펴본 4가지 규칙 대신 에두른 스코프(함수 또는 전역)를 보고 this를 알아서 바인딩 한다.
+```javascript
+function foo(){
+  // 화살표 함수를 반환한다.
+  return (a) => {
+          // 여기 'this'는 어휘적으로 'foo()'에서 상속된다.
+          console.log(this.a);
+  };
+}
+
+var obj1 = {
+  a: 2
+};
+
+var obj2 = {
+  a: 3
+};
+var bar = foo.call(obj1);
+bar.call(obj2); // 2. 3이 아니다!
+```
+foo() 내부에서 생성된 화살표 함수는 foo() 호출 당시 this를 무조건 어휘적으로 포착한다. 화살표 함수의 어휘적 바인딩은 절대로(심지어 new로도!) 오버라이드할 수 없다.

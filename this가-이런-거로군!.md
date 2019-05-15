@@ -438,7 +438,7 @@ var obj1 = {
 var obj2 = {
   a: 3
 };
-var bar = foo.call(obj1);
+var bar = foo.call(obj1); // foo() 호출 당시 this를 무조건 어휘적으로 포착
 bar.call(obj2); // 2. 3이 아니다!
 ```
 foo() 내부에서 생성된 화살표 함수는 foo() 호출 당시 this를 무조건 어휘적으로 포착한다. 화살표 함수의 어휘적 바인딩은 절대로(심지어 new로도!) 오버라이드할 수 없다.<br>

@@ -410,12 +410,12 @@ var fooOBJ = foo.softBind(obj);
 fooOBJ(); // name: obj
 
 obj2.foo = foo.softBind(obj);
-obj2.foo(); // name: obj2  <- 여기 주목!!
+obj2.foo(); // name: obj2  <- 여기 주목!! (암시적 바인딩)
 
-fooOBJ.call(obj3); // name: obj3  <- 여기 주목!!
+fooOBJ.call(obj3); // name: obj3  <- 여기 주목!! (명시적 바인딩)
 
 setTimeout(obj2.foo, 10);
-// name: obj  <- 소프트 바인딩 적용
+// name: obj  <- 소프트 바인딩 적용. (기본바인딩)
 ```
 소프트 바인딩이 탑재된 foo() 함수는 this를 obj2나 obj3으로 수동 바인딩 할 수 있고 기본 바인딩 규칙이 적용되어야 할때 obj로 되돌린다.
 
